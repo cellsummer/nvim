@@ -1,6 +1,6 @@
 -- lua/plugins/ui.lua
 --
--- Statusline, key hints, text objects and comment highlighting.
+-- Statusline, key hints, file icons, text objects and comment highlighting.
 --
 -- The key hint popup (mini.clue) reads its group headings from
 -- config.settings.leader_groups — add a group there, not here.
@@ -17,6 +17,11 @@ return {
       require('mini.ai').setup { n_lines = 500 }
 
       -- mini.surround stays off; tpope/vim-surround owns cs/ds/ys.
+
+      -- File icons for the snacks picker and explorer. The mock serves
+      -- plugins that only know nvim-web-devicons.
+      require('mini.icons').setup { style = s.nerd_font and 'glyph' or 'ascii' }
+      MiniIcons.mock_nvim_web_devicons()
 
       local statusline = require 'mini.statusline'
       statusline.setup { use_icons = s.nerd_font }

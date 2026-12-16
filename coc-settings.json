@@ -52,5 +52,9 @@
   "Lua.format.defaultConfig": {
     "indent_style": "space",
     "indent_size": "2"
+  },
+  "json.schemaDownload.trustedDomains": {
+    "https://www.schemastore.org": true,
+    "https://json.schemastore.org": true
   }
 }

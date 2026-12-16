@@ -85,6 +85,7 @@ return {
       { '<leader>sw',       function() Snacks.picker.grep_word() end,              desc = '[S]earch current [W]ord',             mode = { 'n', 'v' } },
       { '<leader>sn',       files_in(s.dirs.notes),                                desc = '[S]earch [N]otes' },
       { '<leader>st',       files_in(s.dirs.temp),                                 desc = '[S]earch [T]emp folder' },
+      { '<leader>sR',       function() Snacks.picker.resume() end,                 desc = '[S]earch [R]esume last' },
 
       -- Git group
       { '<leader>gb',       function() Snacks.picker.git_branches() end,           desc = 'Git Branches' },

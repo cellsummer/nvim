@@ -102,10 +102,12 @@ map('n', '<leader>bn', '<cmd>bnext<cr>', { desc = '[B]uffer [N]ext' })
 map('n', '<leader>bp', '<cmd>bprevious<cr>', { desc = '[B]uffer [P]rev' })
 map('n', '<S-l>', '<cmd>bnext<cr>', { desc = 'Next buffer' })
 map('n', '<S-h>', '<cmd>bprevious<cr>', { desc = 'Prev buffer' })
+map('n', '<leader>x', '<cmd>!open %<cr>', { desc = 'Open buffer in default application' })
 
 -- q closes a readonly buffer (help, fugitive, quickfix); elsewhere it records
 -- a macro as usual.
-map('n', 'q', function() return vim.bo.readonly and '<cmd>close!<CR>' or 'q' end, { expr = true, desc = 'Close readonly buffer / record macro' })
+map('n', 'q', function() return vim.bo.readonly and '<cmd>close!<CR>' or 'q' end,
+  { expr = true, desc = 'Close readonly buffer / record macro' })
 
 map('n', '<leader>tt', '<cmd>tabnew<CR>', { desc = '[T]ab New' })
 map('n', '<leader>tk', '<cmd>tabclose<CR>', { desc = '[T]ab [K]ill' })
@@ -129,7 +131,8 @@ map('v', '<M-k>', ":m'<-2<cr>`>my`<mzgv`yo`z", { desc = 'Move selection up' })
 -- Wrap the selection in a bracket or quote pair.
 for _, pair in ipairs { { ')', '(', ')' }, { ']', '[', ']' }, { '}', '{', '}' }, { '"', '"', '"' }, { "'", "'", "'" }, { '`', '`', '`' } } do
   local key, open, close = pair[1], pair[2], pair[3]
-  map('v', '$' .. key, string.format('<esc>`>a%s<esc>`<i%s<esc>', close, open), { desc = 'Surround selection with ' .. open .. close })
+  map('v', '$' .. key, string.format('<esc>`>a%s<esc>`<i%s<esc>', close, open),
+    { desc = 'Surround selection with ' .. open .. close })
 end
 
 -- ============================================================
