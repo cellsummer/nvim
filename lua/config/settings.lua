@@ -73,6 +73,7 @@ M.shell = is_win and 'cmd' or (vim.env.SHELL or 'bash')
 M.floaterm = {
   width = 0.33, -- vsplit width, used by <C-/>
   float_width = 0.8, -- <leader>uf
+  split_height = 0.25, -- <leader>u2 bottom split
 
   -- How <leader>la writes the selected code's location into the terminal,
   -- for a coding agent running there to read. The path comes first, relative

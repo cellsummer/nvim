@@ -8,6 +8,7 @@
 --   <leader>uf  new floating terminal    <leader>ub / <leader>ur  split below / right
 --   <leader>ul  last terminal            <leader>ui  first terminal
 --   <leader>un  next terminal            <leader>up  previous terminal
+--   <leader>u1 / u2 / u3  toggle fixed terminal: right / bottom / float
 --   <C-R>       (visual) send selection to the terminal
 --   <leader>la  (visual) send the selection's file:lines to the terminal
 --   <leader>le  (python) run the current file with `uv run --env-file .env`
@@ -59,6 +60,38 @@ local function send_code_ref()
   vim.fn['floaterm#terminal#send'](focus_term(), { ref .. ' ' }, 0)
 end
 
+-- Make bufnr the target of FloatermSend. Floaterm has no setter, so walk its
+-- buffer list. These calls move only the mark and leave windows as they are.
+local function mark_current(bufnr)
+  local count = #vim.fn['floaterm#buflist#gather']()
+  local node = vim.fn['floaterm#buflist#first']()
+
+  for _ = 2, count do
+    if node == bufnr then return end
+    node = vim.fn['floaterm#buflist#next']()
+  end
+end
+
+-- Fixed terminal slots. FloatermToggle alone would create a missing slot
+-- with the default wintype, so create it here with its own wintype.
+-- A new floaterm is current already, so only an existing slot needs a mark.
+local function toggle_slot(name, wintype)
+  local bufnr = vim.fn['floaterm#terminal#get_bufnr'](name)
+  if bufnr ~= -1 then
+    mark_current(bufnr)
+    vim.cmd('FloatermToggle ' .. name)
+    return
+  end
+
+  local width = wintype == 'float' and s.floaterm.float_width or s.floaterm.width
+  local size = ('--width=%s'):format(width)
+  if wintype == 'split' then
+    size = ('--height=%s'):format(s.floaterm.split_height)
+  end
+
+  vim.cmd(('FloatermNew --name=%s --wintype=%s %s'):format(name, wintype, size))
+end
+
 ---@module 'lazy'
 ---@type LazySpec
 return {
@@ -71,6 +104,9 @@ return {
       { '<leader>uf', ('<cmd>FloatermNew --wintype=float --width=%s<cr>'):format(s.floaterm.float_width), desc = '[U]I: new floating term' },
       { '<leader>ub', '<cmd>FloatermNew --wintype=split<cr>',                                             desc = '[U]I: new term below' },
       { '<leader>ur', '<cmd>FloatermNew --wintype=vsplit<cr>',                                            desc = '[U]I: new term right' },
+      { '<leader>u1', function() toggle_slot('term1', 'vsplit') end,                                      desc = '[U]I: term [1] (right)' },
+      { '<leader>u2', function() toggle_slot('term2', 'split') end,                                       desc = '[U]I: term [2] (bottom)' },
+      { '<leader>u3', function() toggle_slot('term3', 'float') end,                                       desc = '[U]I: term [3] (float)' },
       { '<leader>ul', '<cmd>FloatermLast<cr>',                                                            desc = '[U]I: [L]ast term' },
       { '<leader>ui', '<cmd>FloatermFirst<cr>',                                                           desc = '[U]I: F[i]rst term' },
       { '<leader>un', '<cmd>FloatermNext<cr>',                                                            desc = '[U]I: [N]ext term' },
