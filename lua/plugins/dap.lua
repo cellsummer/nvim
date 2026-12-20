@@ -27,7 +27,16 @@ return {
     'mfussenegger/nvim-dap-python',
 
     -- Installs debugpy for you
-    { 'mason-org/mason.nvim', opts = {} },
+    {
+      'mason-org/mason.nvim',
+      opts = {
+        ui = {
+          border = 'rounded',
+          width = 0.8,
+          height = 0.8,
+        },
+      },
+    },
     'jay-babu/mason-nvim-dap.nvim',
   },
   keys = {
@@ -70,6 +79,7 @@ return {
     ---@diagnostic disable-next-line: missing-fields
     dapui.setup {
       icons = { expanded = '▾', collapsed = '▸', current_frame = '*' },
+      floating = { border = 'rounded' },
       layouts = {
         {
           elements = {
@@ -107,9 +117,9 @@ return {
       },
     }
 
-    vim.api.nvim_set_hl(0, 'DapBreak', { fg = '#e51400' })
-    vim.api.nvim_set_hl(0, 'DapStop', { fg = '#ffcc00' })
-    local breakpoint_icons = vim.g.have_nerd_font and { Breakpoint = '', BreakpointCondition = '', BreakpointRejected = '', LogPoint = '', Stopped = '' }
+    vim.api.nvim_set_hl(0, 'DapBreak', { link = 'DiagnosticError' })
+    vim.api.nvim_set_hl(0, 'DapStop', { link = 'DiagnosticWarn' })
+    local breakpoint_icons = vim.g.have_nerd_font and { Breakpoint = '', BreakpointCondition = '', BreakpointRejected = '', LogPoint = '', Stopped = '' }
       or { Breakpoint = '●', BreakpointCondition = '⊜', BreakpointRejected = '⊘', LogPoint = '◆', Stopped = '⭔' }
     for type, icon in pairs(breakpoint_icons) do
       local hl = (type == 'Stopped') and 'DapStop' or 'DapBreak'
