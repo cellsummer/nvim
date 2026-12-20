@@ -1,7 +1,8 @@
 -- lua/plugins/picker.lua
 --
 -- snacks.nvim is the picker and file explorer for everything: files, buffers,
--- grep, git, LSP symbols. It replaced telescope.
+-- grep, git, LSP symbols. It also provides notifications, input prompts,
+-- and shared rounded float styles.
 --
 -- Keymaps
 --   <leader><leader>  files        <C-p>       buffers
@@ -15,6 +16,10 @@
 -- config/settings.lua. `:checkhealth config` flags any that do not exist.
 
 local s = require 'config.settings'
+
+local BORDER_STYLE = 'rounded'
+local PICKER_PROMPT = s.nerd_font and '   ' or ' > '
+local NOTIFY_TIMEOUT_MS = 3000
 
 -- Open a picker rooted at one of the configured directories.
 local function files_in(dir)
@@ -30,8 +35,27 @@ return {
     lazy = false,
     ---@type snacks.Config
     opts = {
+      notifier = {
+        enabled = true,
+        timeout = NOTIFY_TIMEOUT_MS,
+        style = 'compact',
+        top_down = true,
+        margin = { top = 1, right = 1, bottom = 0 },
+      },
+
+      input = {
+        enabled = true,
+        prompt_pos = 'title',
+      },
+
+      -- Disabled because Neovide and nvim-gpui handle scrolling natively, and
+      -- scrolloff = 20 conflicts with Lua scroll interpolation.
+      scroll = { enabled = false },
+
       picker = {
         enabled = true,
+        ui_select = true,
+        prompt = PICKER_PROMPT,
         actions = {
           -- Hand the entry to the OS (open a PDF, an image, a URL) rather
           -- than loading it into a buffer.
@@ -48,9 +72,25 @@ return {
           file = { filename_first = true, truncate = 40 },
         },
         win = {
-          input = { keys = { ['<C-o>'] = { 'open_with_system', mode = { 'n', 'i' } } } },
-          list = { keys = { ['<C-o>'] = 'open_with_system' } },
+          input = {
+            keys = { ['<C-o>'] = { 'open_with_system', mode = { 'n', 'i' } } },
+            wo = { winblend = 0 },
+          },
+          list = {
+            keys = { ['<C-o>'] = 'open_with_system' },
+            wo = { winblend = 0 },
+          },
+          preview = {
+            wo = { winblend = 0 },
+          },
         },
+      },
+
+      styles = {
+        float = { border = BORDER_STYLE, wo = { winblend = 0 } },
+        notification = { border = BORDER_STYLE, wo = { winblend = 0, wrap = true } },
+        notification_history = { border = BORDER_STYLE, wo = { winblend = 0 } },
+        input = { border = BORDER_STYLE, relative = 'cursor', row = -3, col = 0, width = 48, wo = { winblend = 0 } },
       },
     },
     keys = {
