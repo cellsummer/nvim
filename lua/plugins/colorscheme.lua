@@ -92,6 +92,7 @@ return {
           lazy = true,
           mason = true,
           mini = true,
+          render_markdown = true,
           snacks = true,
           todo_comments = true,
         },
