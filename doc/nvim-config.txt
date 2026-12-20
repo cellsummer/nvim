@@ -50,16 +50,24 @@ hardcodes a path, a shell or a theme name.
       autocmds.lua            autocommands with no plugin owner
       health.lua              `:checkhealth config`
     lua/plugins/
+      bufferline.lua          tab-local bufferline
       coc.lua                 completion, diagnostics, goto, formatting
-      colorscheme.lua         themes + colorizer
+      colorscheme.lua         themes, dynamic UI polish, inline color dots
       dap.lua                 python debugging
+      dashboard.lua           snacks startup dashboard
+      dropbar.lua             breadcrumb winbar
       editor.lua              flash, surround, align, maximizer, autopairs
       git.lua                 gitsigns, fugitive, fubitive
-      markdown.lua            img-clip, preview
-      picker.lua              snacks: pickers and file explorer
+      gui.lua                 Neovide and nvim-gpui visual polish
+      helpview.lua            treesitter rendering for :help pages
+      indent.lua              snacks indent and scope guides
+      lualine.lua             statusline
+      markdown.lua            render-markdown, img-clip, preview
+      picker.lua              snacks: picker, explorer, notifier, input, styles
+      statuscolumn.lua        snacks statuscolumn gutter layout
       terminal.lua            floaterm
       treesitter.lua          parsers, highlighting, indentation
-      ui.lua                  statusline, key hints, todo-comments
+      ui.lua                  mini.ai, mini.icons, mini.clue, todo-comments
 
 Each file under lua/plugins/ opens with a header naming what it provides and
 the keymaps it owns.
