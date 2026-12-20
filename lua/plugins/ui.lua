@@ -23,11 +23,6 @@ return {
       require('mini.icons').setup { style = s.nerd_font and 'glyph' or 'ascii' }
       MiniIcons.mock_nvim_web_devicons()
 
-      local statusline = require 'mini.statusline'
-      statusline.setup { use_icons = s.nerd_font }
-      ---@diagnostic disable-next-line: duplicate-set-field
-      statusline.section_location = function() return '%2l:%-2v' end
-
       -- mini.clue only wraps keys that are not already mapped, so claim Q
       -- first to stop it shadowing the macro-replay key.
       vim.keymap.set('n', 'Q', 'Q', { nowait = true, desc = 'Replay last macro' })
