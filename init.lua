@@ -36,6 +36,8 @@ require('lazy').setup({
   -- An empty table keeps lazy's own Nerd Font icons; the fallback below is
   -- for terminals without one (settings.nerd_font = false).
   ui = {
+    border = 'rounded',
+    title = ' Lazy ',
     icons = vim.g.have_nerd_font and {} or {
       cmd = '⌘', config = '🛠', event = '📅', ft = '📂', init = '⚙',
       keys = '🗝', plugin = '🔌', runtime = '💻', require = '🌙',

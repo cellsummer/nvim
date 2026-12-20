@@ -49,7 +49,13 @@ return {
       })
 
       miniclue.setup {
-        window = { delay = 0 },
+        window = {
+          delay = 0,
+          config = {
+            width = 'auto',
+            border = 'rounded',
+          },
+        },
         triggers = {
           { mode = 'n', keys = '<Leader>' },
           { mode = 'x', keys = '<Leader>' },
@@ -86,6 +92,10 @@ return {
     ---@module 'todo-comments'
     ---@type TodoOptions
     ---@diagnostic disable-next-line: missing-fields
-    opts = { signs = false },
+    opts = {
+      signs = false,
+      gui_style = { fg = 'NONE', bg = 'BOLD' },
+      highlight = { keyword = 'wide', after = 'fg' },
+    },
   },
 }

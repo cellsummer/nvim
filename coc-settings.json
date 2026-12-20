@@ -56,5 +56,30 @@
   "json.schemaDownload.trustedDomains": {
     "https://www.schemastore.org": true,
     "https://json.schemastore.org": true
+  },
+  "hover.floatConfig": {
+    "border": true,
+    "rounded": true,
+    "winblend": 0
+  },
+  "diagnostic.floatConfig": {
+    "border": true,
+    "rounded": true,
+    "winblend": 0
+  },
+  "signature.floatConfig": {
+    "border": true,
+    "rounded": true,
+    "winblend": 0
+  },
+  "suggest.floatConfig": {
+    "border": true,
+    "rounded": true,
+    "winblend": 0
+  },
+  "suggest.pumFloatConfig": {
+    "border": true,
+    "rounded": true,
+    "winblend": 0
   }
 }

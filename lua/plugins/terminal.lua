@@ -123,6 +123,9 @@ return {
       vim.g.floaterm_opener = 'edit'
       vim.g.floaterm_wintype = 'vsplit'
       vim.g.floaterm_width = s.floaterm.width
+      vim.g.floaterm_borderchars = '─│─│╭╮╯╰'
+      vim.g.floaterm_title = s.nerd_font and '  $1/$2 ' or ' term $1/$2 '
+      vim.g.floaterm_titleposition = 'center'
 
       -- Python files get <leader>le to run themselves in the terminal. The
       -- keymap is buffer-local so the key stays free elsewhere, and it lives
