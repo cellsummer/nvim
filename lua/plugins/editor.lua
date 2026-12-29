@@ -83,8 +83,11 @@ return {
   -- buffer from startup to keep its bookkeeping straight.
   { 'tiagovla/scope.nvim', lazy = false, opts = {} },
 
-  -- Chdir to the project root, so pickers and :grep stay scoped
-  'airblade/vim-rooter',
+  -- Chdir to the project root per tab, so workspaces keep independent cwds.
+  {
+    'airblade/vim-rooter',
+    init = function() vim.g.rooter_cd_cmd = 'tcd' end,
+  },
 
   -- "3/10" match count in the command line while searching
   'google/vim-searchindex',

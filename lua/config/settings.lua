@@ -142,6 +142,7 @@ M.leader_groups = {
   { 's', '+[S]earch', { 'n', 'v' } },
   { 't', '+[T]ab' },
   { 'u', '+[U]I & Terminals' },
+  { 'w', '+[W]orkspace' },
 }
 
 return M

@@ -68,6 +68,7 @@ hardcodes a path, a shell or a theme name.
       terminal.lua            floaterm
       treesitter.lua          parsers, highlighting, indentation
       ui.lua                  mini.ai, mini.icons, mini.clue, todo-comments
+      workspace.lua           tabnv workspaces (floaterm-safe)
 
 Each file under lua/plugins/ opens with a header naming what it provides and
 the keymaps it owns.
