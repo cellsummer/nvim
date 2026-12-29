@@ -109,10 +109,21 @@ map('n', '<leader>x', '<cmd>!open %<cr>', { desc = 'Open buffer in default appli
 map('n', 'q', function() return vim.bo.readonly and '<cmd>close!<CR>' or 'q' end,
   { expr = true, desc = 'Close readonly buffer / record macro' })
 
+local function cycle_tab(action_name, fallback_cmd)
+  return function()
+    local ok, tabnv = pcall(require, 'tabnv')
+    if ok and tabnv.actions and tabnv.actions[action_name] then
+      tabnv.actions[action_name]()
+    else
+      vim.cmd(fallback_cmd)
+    end
+  end
+end
+
 map('n', '<leader>tt', '<cmd>tabnew<CR>', { desc = '[T]ab New' })
 map('n', '<leader>tk', '<cmd>tabclose<CR>', { desc = '[T]ab [K]ill' })
-map('n', '<leader>tn', '<cmd>tabnext<CR>', { desc = '[T]ab [N]ext' })
-map('n', '<leader>tp', '<cmd>tabprevious<CR>', { desc = '[T]ab [P]rev' })
+map('n', '<leader>tn', cycle_tab('next_tab', 'tabnext'), { desc = '[T]ab [N]ext' })
+map('n', '<leader>tp', cycle_tab('previous_tab', 'tabprevious'), { desc = '[T]ab [P]rev' })
 map('n', '<leader>tl', function() vim.cmd('tabn ' .. vim.g.lasttab) end, { desc = '[T]ab [L]ast' })
 map('n', '<leader>te', function()
   local dir = vim.fn.escape(vim.fn.expand '%:p:h', ' ')
